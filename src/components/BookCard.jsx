@@ -1,8 +1,21 @@
-function BookCard({ data: { title, author, pages, image, language } }) {
+import { useState } from "react";
+import { FaHeart } from "react-icons/fa";
+
+import styles from "./BookCard.module.css";
+
+function BookCard({ data, handelLikedList }) {
+  const { title, author, pages, image, language } = data;
+  const [like, setLike] = useState(false);
+
+  const likeHandler = () => {
+    handelLikedList(data, like);
+    setLike((like) => !like);
+  };
+
   return (
-    <div>
+    <div className={styles.card}>
       <img src={image} alt={title} />
-      <div>
+      <div className={styles.info}>
         <h3>{title}</h3>
         <p>{author}</p>
         <div>
@@ -10,7 +23,9 @@ function BookCard({ data: { title, author, pages, image, language } }) {
           <span>{pages} pages</span>
         </div>
       </div>
-      <button>like</button>
+      <button onClick={likeHandler}>
+        <FaHeart color={like ? "red" : "#e0e0e0"} fontSize="1.8rem" />
+      </button>
     </div>
   );
 }
